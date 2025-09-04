@@ -1,0 +1,32 @@
+-- select * from users where user_type != 'jobseeker'
+
+-- select * from users order by full_name asc
+--select * from users order by full_name desc
+
+--delete from users where id = 2
+
+--update user set full_name = 'N/A' where id = 1
+
+ INSERT INTO jobs (title, description, company, location, salary_range, posted_by) VALUES ( 'Full Stack Developer', 'Looking for experienced developer with React and Node.js skills', 'Tech Solutions Inc', 'Kathmandu, Nepal', '₹80,000 - ₹1,20,000', 1 ), ( 'UI/UX Designer', 'Creative designer needed for mobile and web applications', 'Design Studio', 'Pokhara, Nepal', '₹60,000 - ₹90,000', 1 );
+
+INSERT INTO jobs (title, description, company, location, salary_range, posted_by) VALUES ( 'Full Stack Developer', 'Looking for experienced developer with React and Java skills', 'Tech Solutions Inc', 'Kathmandu, Nepal', '₹80,000 - ₹1,20,000', 1 ), ( 'UI/UX Designer', 'Creative designer needed for mobile and web applications', 'Design Studio', 'Pokhara, Nepal', '₹60,000 - ₹90,000', 1 );
+
+  INSERT INTO applications (job_id, applicant_id, cover_letter) VALUES ( 1, 2, 'I am very interested in this position and have 3 years experience with React and Node.js' );  
+  INSERT INTO applications (job_id, applicant_id, cover_letter) VALUES ( 2, 3, 'I have a strong portfolio in mobile and web design with 5 years experience' );
+  
+select * from applications
+select * from users
+select * from jobs
+
+select usr.full_name,usr.email,app.cover_letter,status,applied_at from applications as app inner join users usr ON
+app.applicant_id = usr.id
+
+SELECT 
+  app.id AS application_id,
+  app.cover_letter,
+  app.status,
+  app.applied_at,
+  usr.full_name AS applicant_name,
+  usr.email
+FROM applications app
+INNER JOIN users usr ON app.applicant_id = usr.id;
